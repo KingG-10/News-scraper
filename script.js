@@ -32,7 +32,9 @@ function renderCards(items) {
     card.classList.add("news-card");
 
     const imageHtml = item.thumbnail ? `<img src="${item.thumbnail}" alt="News image">` : '';
-    const descriptionHtml = item.description ? `<p class="description">${item.description.replace(/<[^>]*>/g, '').substring(0, 150)}...</p>` : '';
+    const plainDescription = item.description ? item.description.replace(/<[^>]*>/g, '').trim() : '';
+    const previewText = plainDescription.length > 280 ? `${plainDescription.substring(0, 280).trim()}...` : plainDescription;
+    const descriptionHtml = previewText ? `<p class="description">${previewText}</p>` : '';
 
     card.innerHTML = `
       ${imageHtml}
@@ -40,6 +42,9 @@ function renderCards(items) {
         <a href="${item.link}" target="_blank">${item.title}</a>
         <p class="meta">${new Date(item.pubDate).toDateString()}</p>
         ${descriptionHtml}
+        <div class="actions">
+          <a class="read-more" href="${item.link}" target="_blank" rel="noopener">Read more</a>
+        </div>
       </div>
     `;
 
