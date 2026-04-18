@@ -31,10 +31,17 @@ function renderCards(items) {
     const card = document.createElement("div");
     card.classList.add("news-card");
 
+    const imageHtml = item.thumbnail ? `<img src="${item.thumbnail}" alt="News image">` : '';
+    const descriptionHtml = item.description ? `<p class="description">${item.description.replace(/<[^>]*>/g, '').substring(0, 150)}...</p>` : '';
+
     card.innerHTML = `
-      <a href= "${item.link}" target= "_blank">${item.title}</a>
-      <p class = "meta">${new Date(item.pubDate).toDateString()}<p/>
-      `;
+      ${imageHtml}
+      <div class="content">
+        <a href="${item.link}" target="_blank">${item.title}</a>
+        <p class="meta">${new Date(item.pubDate).toDateString()}</p>
+        ${descriptionHtml}
+      </div>
+    `;
 
     newsContainer.appendChild(card);
   });
